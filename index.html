@@ -1,0 +1,3198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nefuda</title>
+  <!-- Exact SVG Favicon (URL-encoded, Zero External Dependencies) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22nbox%22%3E%3Cpolygon%20points%3D%228%2C55%2012.900%2C27%2054.800%2C27%2049.900%2C55%22%2F%3E%3C%2FclipPath%3E%3Cmask%20id%3D%22cut%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%223.500%22%20fill%3D%22%23000%22%2F%3E%3Cg%20fill%3D%22%23000%22%3E%3Cpolygon%20points%3D%228%2C55%2017%2C55%2021.900%2C27%2012.900%2C27%22%2F%3E%3Cpolygon%20points%3D%2240.900%2C55%2049.900%2C55%2054.800%2C27%2045.800%2C27%22%2F%3E%3Cpolygon%20points%3D%2211.150%2C27%2023.650%2C27%2051.650%2C55%2039.150%2C55%22%20clip-path%3D%22url(%23nbox)%22%2F%3E%3C%2Fg%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M20%204H60V60H4V20Z%22%20fill%3D%22%23111111%22%20mask%3D%22url(%23cut)%22%2F%3E%3C%2Fsvg%3E">
+  <style>
+    /* ==========================================================================
+       Design System: Minimalist Warm Ivory & Charcoal (Flat, Zero Drop-Shadow)
+       Typography Rule: ONLY .brand-title uses font-weight: 700.
+                        Every other element uses font-weight: 400.
+       ========================================================================== */
+    :root {
+      --bg-page: #F7F5F0;
+      --bg-panel: #FFFFFF;
+      --bg-subtle: #EFECE5;
+      --bg-hover: #F3F0E9;
+      --text-primary: #1C1B18;
+      --text-muted: #5C5952;
+      --border: #DDD8CC;
+      --border-strong: #B9B2A2;
+      --primary-bg: #1C1B18;
+      --primary-text: #F7F5F0;
+
+      --same-ink: #8F5B0E;
+      --same-bg: #FDF4E3;
+      --same-border: #E6CFA3;
+
+      --up-ink: #1F6E43;
+      --up-bg: #E6F4EA;
+      --up-border: #B2D9C2;
+
+      --down-ink: #0E627A;
+      --down-bg: #E6F4F8;
+      --down-border: #AED4DF;
+
+      --new-ink: #4B3B8F;
+      --new-bg: #EFEBF9;
+      --new-border: #C7BFE6;
+
+      --del-ink: #B83227;
+      --del-bg: #FDE8E8;
+      --del-border: #EAB6B2;
+
+      --radius: 4px;
+      --font-sans: "Noto Sans", "Noto Sans JP", "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      --font-logo: "Noto Sans", "Noto Sans JP", "BIZ UDPGothic", "Hiragino Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      box-shadow: none !important;
+      font-weight: 400;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, th, b, strong, button, label, select, input {
+      font-weight: 400;
+    }
+
+    .mono, .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 400;
+    }
+
+    .icon {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .icon-sm { width: 14px; height: 14px; }
+    .icon-lg { width: 18px; height: 18px; }
+
+    /* ==========================================================================
+       Application Shell, Sticky Header & Footer
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* ONLY element allowed font-weight: 700 */
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-logo);
+      font-size: 20px;
+      font-weight: 700 !important;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 20px 28px;
+      flex: 1;
+    }
+
+    .app-footer {
+      background-color: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       Controls, Buttons, Inputs & Badges
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      min-height: 32px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.12s, border-color 0.12s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+      border-color: var(--text-primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-bg);
+      color: var(--primary-text);
+      border-color: var(--primary-bg);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #34322C;
+      border-color: #34322C;
+    }
+
+    .btn-danger-outline {
+      color: var(--del-ink);
+      border-color: var(--del-border);
+      background-color: var(--bg-panel);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--del-bg);
+      border-color: var(--del-ink);
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      min-height: 28px;
+      font-size: 11px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      padding: 6px 9px;
+      min-height: 32px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--text-primary);
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      accent-color: var(--primary-bg);
+      cursor: pointer;
+    }
+
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 400;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .badge-same { background-color: var(--same-bg); color: var(--same-ink); border-color: var(--same-border); }
+    .badge-up   { background-color: var(--up-bg);   color: var(--up-ink);   border-color: var(--up-border); }
+    .badge-down { background-color: var(--down-bg); color: var(--down-ink); border-color: var(--down-border); }
+    .badge-new  { background-color: var(--new-bg);  color: var(--new-ink);  border-color: var(--new-border); }
+    .badge-del  { background-color: var(--del-bg);  color: var(--del-ink);  border-color: var(--del-border); }
+
+    /* ==========================================================================
+       Warning Banners & Dual Upload Dropzones
+       ========================================================================== */
+    .alert-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--del-border);
+      background-color: var(--del-bg);
+      color: var(--del-ink);
+      font-size: 12px;
+    }
+
+    .alert-banner.visible { display: flex; }
+
+    .alert-banner.warn {
+      border-color: var(--same-border);
+      background-color: var(--same-bg);
+      color: var(--same-ink);
+    }
+
+    .alert-banner-msg {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .dropzone {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      background-color: var(--bg-panel);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background-color 0.12s, border-color 0.12s;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      background-color: var(--bg-hover);
+      border-color: var(--text-primary);
+    }
+
+    .dropzone.loaded {
+      border-style: solid;
+      border-color: var(--up-border);
+      background-color: #FAFDFB;
+    }
+
+    .dropzone.warning {
+      border-style: solid;
+      border-color: var(--del-ink);
+      background-color: var(--del-bg);
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .dz-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dropzone.loaded .dz-icon-box {
+      background-color: var(--up-bg);
+      border-color: var(--up-border);
+      color: var(--up-ink);
+    }
+
+    .dropzone.warning .dz-icon-box {
+      background-color: var(--del-bg);
+      border-color: var(--del-border);
+      color: var(--del-ink);
+    }
+
+    .dz-body { flex: 1; min-width: 0; }
+    .dz-title { font-size: 13px; color: var(--text-primary); margin-bottom: 2px; }
+    .dz-sub { font-size: 11px; color: var(--text-muted); }
+    .dz-meta { margin-top: 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 11px; }
+
+    /* ==========================================================================
+       ColumnMapperPlugin: Collapsible Flexible Mapping Bar
+       ========================================================================== */
+    .mapper-panel {
+      display: none;
+      margin-bottom: 16px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .mapper-panel.visible { display: block; }
+
+    .mapper-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 8px 14px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid transparent;
+    }
+
+    .mapper-panel.expanded .mapper-summary-bar {
+      border-bottom-color: var(--border);
+    }
+
+    .mapper-summary-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .mapper-summary-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 3px 9px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 11px;
+      color: var(--text-primary);
+    }
+
+    .mapper-summary-pill.error {
+      border-color: var(--del-border);
+      background-color: var(--del-bg);
+      color: var(--del-ink);
+    }
+
+    .mapper-body {
+      display: none;
+      padding: 14px;
+      background-color: var(--bg-panel);
+    }
+
+    .mapper-panel.expanded .mapper-body {
+      display: block;
+    }
+
+    .mapper-top-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mapper-fields-unified {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .mapper-fields-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mapper-side-box {
+      padding: 12px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .mapper-side-title {
+      font-size: 12px;
+      margin: 0 0 10px 0;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mapper-side-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .map-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .map-field label {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .req-tag {
+      font-size: 10px;
+      padding: 0 4px;
+      border-radius: 2px;
+      background-color: var(--del-bg);
+      color: var(--del-ink);
+      border: 1px solid var(--del-border);
+    }
+
+    .map-field select {
+      width: 100%;
+      min-height: 30px;
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    .map-field select.missing {
+      border-color: var(--del-ink);
+      background-color: var(--del-bg);
+    }
+
+    /* ==========================================================================
+       DashboardPlugin: Progress Strip & 6 KPI Filter Cards
+       ========================================================================== */
+    .progress-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .progress-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      max-width: 360px;
+      height: 8px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary-bg);
+      transition: width 0.2s ease;
+    }
+
+    .progress-pct {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 11px 12px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background-color 0.12s, border-color 0.12s;
+    }
+
+    .kpi-card:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .kpi-card.active {
+      border: 2px solid var(--primary-bg);
+      padding: 10px 11px;
+      background-color: var(--bg-panel);
+    }
+
+    .kpi-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .kpi-icon-pill {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 21px;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .kpi-hint {
+      margin-top: 2px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .kpi-same .kpi-icon-pill { background-color: var(--same-bg); border-color: var(--same-border); color: var(--same-ink); }
+    .kpi-same .kpi-value     { color: var(--same-ink); }
+    .kpi-up .kpi-icon-pill   { background-color: var(--up-bg);   border-color: var(--up-border);   color: var(--up-ink); }
+    .kpi-up .kpi-value       { color: var(--up-ink); }
+    .kpi-down .kpi-icon-pill { background-color: var(--down-bg); border-color: var(--down-border); color: var(--down-ink); }
+    .kpi-down .kpi-value     { color: var(--down-ink); }
+    .kpi-new .kpi-icon-pill  { background-color: var(--new-bg);  border-color: var(--new-border);  color: var(--new-ink); }
+    .kpi-new .kpi-value      { color: var(--new-ink); }
+    .kpi-del .kpi-icon-pill  { background-color: var(--del-bg);  border-color: var(--del-border);  color: var(--del-ink); }
+    .kpi-del .kpi-value      { color: var(--del-ink); }
+
+    /* ==========================================================================
+       TableViewPlugin: Toolbar & Data Table
+       ========================================================================== */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 400px;
+    }
+
+    .search-box .search-ico {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding-left: 30px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .table-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .table-scroll { overflow-x: auto; }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    table.data-table th {
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 11px;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    table.data-table th.sortable { cursor: pointer; }
+    table.data-table th.sortable:hover { background-color: #E5E1D6; color: var(--text-primary); }
+    table.data-table th.num-col,
+    table.data-table td.num-col { text-align: right; }
+
+    table.data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    table.data-table tbody tr:hover { background-color: var(--bg-hover); }
+
+    table.data-table tbody tr.done-row {
+      background-color: #FAF9F6;
+      color: var(--text-muted);
+    }
+
+    table.data-table tbody tr.done-row td.strikeable {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .cell-name {
+      max-width: 280px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cell-key { font-family: var(--font-mono); color: var(--text-primary); }
+    .cell-num-code { font-family: var(--font-mono); color: var(--down-ink); }
+
+    .diff-pos { color: var(--up-ink); }
+    .diff-neg { color: var(--down-ink); }
+    .diff-zero { color: var(--same-ink); }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 9px 14px;
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .page-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-input {
+      width: 56px !important;
+      min-height: 28px !important;
+      padding: 3px 6px !important;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .empty-panel {
+      padding: 44px 20px;
+      text-align: center;
+      background-color: var(--bg-panel);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+    }
+
+    .empty-panel h2 { margin: 12px 0 6px; font-size: 15px; }
+    .empty-panel p { margin: 0 auto 16px; max-width: 560px; font-size: 12px; color: var(--text-muted); }
+
+    /* ==========================================================================
+       Modals & Toasts (Zero native alert/confirm)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(28, 27, 24, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--text-primary);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 16px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-body { padding: 16px; overflow-y: auto; }
+
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 10px 16px;
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+    }
+
+    .form-section { margin-bottom: 14px; }
+    .form-section-title { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+
+    .help-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--bg-page);
+      margin-bottom: 8px;
+    }
+
+    .help-card h4 { margin: 0 0 3px; font-size: 12px; }
+    .help-card p { margin: 0; font-size: 12px; color: var(--text-muted); }
+
+    .plugin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    .plugin-table th,
+    .plugin-table td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .plugin-table th {
+      background-color: var(--bg-subtle);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .code-snippet {
+      margin: 0;
+      padding: 10px 12px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    .toast-region {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 1200;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 9px 14px;
+      border-radius: var(--radius);
+      background-color: var(--primary-bg);
+      color: var(--primary-text);
+      font-size: 12px;
+      max-width: 380px;
+      border: 1px solid var(--primary-bg);
+    }
+
+    .toast.error {
+      background-color: var(--del-ink);
+      border-color: var(--del-ink);
+    }
+
+    /* ==========================================================================
+       Dedicated Print Report Container (Hidden on Screen, Visible on Print)
+       ========================================================================== */
+    #print-area { display: none; }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 8.5pt;
+        line-height: 1.35;
+      }
+
+      .app-shell,
+      .modal-backdrop,
+      .toast-region {
+        display: none !important;
+      }
+
+      #print-area {
+        display: block !important;
+        width: 100%;
+      }
+
+      .print-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        border-bottom: 1.5pt solid #000000;
+        padding-bottom: 5pt;
+        margin-bottom: 7pt;
+      }
+
+      .print-title { margin: 0; font-size: 12pt; }
+      .print-sub { margin: 2pt 0 0; font-size: 8pt; color: #333333; }
+      .print-meta { font-size: 7.5pt; color: #222222; text-align: right; line-height: 1.45; }
+
+      .print-conditions {
+        font-size: 8pt;
+        margin-bottom: 7pt;
+        padding: 4pt 6pt;
+        border: 0.75pt solid #444444;
+        background-color: #F4F4F4 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      table.print-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8pt;
+      }
+
+      table.print-table thead { display: table-header-group; }
+      table.print-table tr { break-inside: avoid; page-break-inside: avoid; }
+
+      table.print-table th {
+        border: 0.75pt solid #222222;
+        background-color: #EAEAEA !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 3.5pt 4.5pt;
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      table.print-table td {
+        border: 0.5pt solid #666666;
+        padding: 3pt 4.5pt;
+        vertical-align: middle;
+      }
+
+      table.print-table th.p-num,
+      table.print-table td.p-num {
+        text-align: right;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      table.print-table td.p-check {
+        text-align: center;
+        font-size: 10.5pt;
+        width: 22pt;
+      }
+
+      table.print-table td.p-memo { width: 96pt; }
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .mapper-fields-unified { grid-template-columns: repeat(3, 1fr); }
+      .mapper-fields-split { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .upload-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .mapper-fields-unified { grid-template-columns: 1fr; }
+      .mapper-side-grid { grid-template-columns: 1fr; }
+      .header-inner, .main-container, .footer-inner {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       Main Application Shell (Hidden during Print)
+       ======================================================================== -->
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <!-- Exact SVG Logo Mark -->
+          <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+            <defs>
+              <clipPath id="nbox">
+                <polygon points="8,55 12.900,27 54.800,27 49.900,55"/>
+              </clipPath>
+              <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+                <rect width="64" height="64" fill="#fff"/>
+                <circle cx="17" cy="17" r="3.500" fill="#000"/>
+                <g fill="#000">
+                  <polygon points="8,55 17,55 21.900,27 12.900,27"/>
+                  <polygon points="40.900,55 49.900,55 54.800,27 45.800,27"/>
+                  <polygon points="11.150,27 23.650,27 51.650,55 39.150,55" clip-path="url(#nbox)"/>
+                </g>
+              </mask>
+            </defs>
+            <path d="M20 4H60V60H4V20Z" fill="#111111" mask="url(#cut)"/>
+          </svg>
+          <h1 class="brand-title">Nefuda</h1>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn" id="btn-sample"></button>
+          <button type="button" class="btn" id="btn-cross-sample"></button>
+          <button type="button" class="btn btn-primary" id="btn-print-hdr" disabled></button>
+          <button type="button" class="btn" id="btn-help-hdr"></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- Date Reversal Warning Banner -->
+      <div class="alert-banner" id="date-warning-banner">
+        <div class="alert-banner-msg" id="date-warning-text"></div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-swap-files"></button>
+      </div>
+
+      <!-- Dual CSV Dropzones (CsvLoaderPlugin) -->
+      <section class="upload-grid">
+        <div class="dropzone" id="dz-old">
+          <div class="dz-icon-box" id="dz-icon-old"></div>
+          <div class="dz-body">
+            <div class="dz-title">① 比較元ファイル（旧CSV・古い日付）</div>
+            <div class="dz-sub">CSVをドロップまたはクリックして選択（Shift-JIS / UTF-8 自動判定）</div>
+            <div class="dz-meta" id="info-old"><span style="color:var(--text-muted);">未選択</span></div>
+          </div>
+          <input type="file" id="file-old" accept=".csv,text/csv">
+        </div>
+
+        <div class="dropzone" id="dz-new">
+          <div class="dz-icon-box" id="dz-icon-new"></div>
+          <div class="dz-body">
+            <div class="dz-title">② 比較対象ファイル（新CSV・新しい日付）</div>
+            <div class="dz-sub">CSVをドロップまたはクリックして選択（Shift-JIS / UTF-8 自動判定）</div>
+            <div class="dz-meta" id="info-new"><span style="color:var(--text-muted);">未選択</span></div>
+          </div>
+          <input type="file" id="file-new" accept=".csv,text/csv">
+        </div>
+      </section>
+
+      <!-- Collapsible Flexible Column Mapping Bar (ColumnMapperPlugin) -->
+      <section class="mapper-panel" id="mapper-panel">
+        <div class="mapper-summary-bar">
+          <div class="mapper-summary-left">
+            <span style="font-size:12px; display:inline-flex; align-items:center; gap:5px;" id="mapper-title-label"></span>
+            <div class="mapper-summary-pill" id="mapper-summary-pill"></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btn-toggle-mapper"></button>
+          </div>
+        </div>
+
+        <div class="mapper-body" id="mapper-body">
+          <div class="alert-banner warn" id="mapper-warning-banner" style="margin-bottom:12px;">
+            <div class="alert-banner-msg" id="mapper-warning-text"></div>
+          </div>
+
+          <div class="mapper-top-controls">
+            <label class="inline-check">
+              <input type="checkbox" id="chk-separate-mapping">
+              <span>旧・新で別々の列を指定する（異なるフォーマットのCSV同士を比較する場合）</span>
+            </label>
+            <button type="button" class="btn btn-sm" id="btn-reset-mapping"></button>
+          </div>
+
+          <div id="mapper-fields-container"></div>
+        </div>
+      </section>
+
+      <!-- Empty / Welcome State -->
+      <section class="empty-panel" id="empty-state">
+        <div id="empty-icon-wrap" style="display:inline-flex; padding:11px; border:1px solid var(--border); border-radius:4px; background:var(--bg-subtle);"></div>
+        <h2>旧・新2つのCSVを読み込んで価格差分チェックを開始</h2>
+        <p>
+          楽天RMSのSKU移行CSVはもちろん、Yahoo!ショッピングやメーカー価格表など列名が異なるCSV同士も自動推定・手動マッピングで比較できます。
+          ブラウザ内で完結し、A4横向きの一覧印刷にも対応しています。
+        </p>
+        <div style="display:inline-flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+          <button type="button" class="btn btn-primary" id="btn-sample-empty"></button>
+          <button type="button" class="btn" id="btn-cross-sample-empty"></button>
+        </div>
+      </section>
+
+      <!-- Active Workspace (Visible once both CSVs are loaded) -->
+      <section id="workspace-area" style="display:none;">
+        <!-- Confirmation Progress Bar (DashboardPlugin) -->
+        <div class="progress-strip">
+          <div class="progress-left">
+            <span class="progress-label" id="progress-label">確認済み 0 / 0 件</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="progress-pct" id="progress-pct">0%</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btn-check-visible"></button>
+            <button type="button" class="btn btn-sm" id="btn-uncheck-visible"></button>
+          </div>
+        </div>
+
+        <!-- 6 Interactive Filter Cards (DashboardPlugin) -->
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <!-- Search, Work Filter & Action Toolbar -->
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="search-box">
+              <span class="search-ico" id="search-icon-slot"></span>
+              <input type="text" id="search-input" placeholder="商品番号・商品管理番号・SKU・商品名で検索...">
+            </div>
+            <select id="work-filter" aria-label="作業状況フィルタ">
+              <option value="ALL">すべての作業状況</option>
+              <option value="UNCHECKED">未チェックのみ</option>
+              <option value="CHECKED">チェック済みのみ</option>
+            </select>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="btn btn-sm" id="btn-save-json"></button>
+            <button type="button" class="btn btn-sm" id="btn-restore-json"></button>
+            <input type="file" id="file-json-restore" accept=".json,application/json" hidden>
+            <button type="button" class="btn btn-sm btn-danger-outline" id="btn-clear-checks"></button>
+            <button type="button" class="btn btn-sm" id="btn-export-csv"></button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-print-bar"></button>
+          </div>
+        </div>
+
+        <!-- Data Table Panel (TableViewPlugin) -->
+        <div class="table-panel">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:46px; text-align:center;">完了</th>
+                  <th style="width:116px;">状態</th>
+                  <th>商品管理番号（URL）</th>
+                  <th>商品番号</th>
+                  <th>SKU管理番号</th>
+                  <th>商品名</th>
+                  <th class="num-col sortable" data-sort="oldPrice">旧価格 <span id="sort-oldPrice"></span></th>
+                  <th class="num-col sortable" data-sort="newPrice">新価格 <span id="sort-newPrice"></span></th>
+                  <th class="num-col sortable" data-sort="diff">差額 <span id="sort-diff"></span></th>
+                  <th class="num-col sortable" data-sort="diffRate">変動率 <span id="sort-diffRate"></span></th>
+                </tr>
+              </thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <div id="pagination-summary" class="mono">0 件</div>
+            <div class="page-controls">
+              <button type="button" class="btn btn-sm" id="btn-prev-page" disabled></button>
+              <input type="number" id="page-input" class="page-input" min="1" value="1" aria-label="ページ番号">
+              <span id="page-total-label" class="mono">/ 1</span>
+              <button type="button" class="btn btn-sm" id="btn-next-page" disabled></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div id="footer-status">Nefuda Microkernel Ready — Zero-Dependency / Local CP932 Engine</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="footer-plugin-count">登録プラグイン: 0</span>
+          <button type="button" class="btn btn-sm" id="btn-open-inspector"></button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       Dedicated Print Report Container (Only visible in @media print)
+       ======================================================================== -->
+  <div id="print-area"></div>
+
+  <!-- ========================================================================
+       Modal 1: Print Report Settings (PrintReportPlugin)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-print">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modal-print-title">A4横 印刷設定</h3>
+        <button type="button" class="btn btn-sm" data-close="modal-print" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-section">
+          <div class="form-section-title">レポートタイトル（任意）</div>
+          <input type="text" id="input-print-title" style="width:100%;" placeholder="例: 2026年12月 価格改定チェック一覧">
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-title">出力対象とレイアウトオプション（絞り込み全件を印刷）</div>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <label class="inline-check">
+              <input type="checkbox" id="opt-print-unchecked">
+              <span>未チェックのみ印刷する</span>
+            </label>
+            <label class="inline-check">
+              <input type="checkbox" id="opt-print-url" checked>
+              <span>商品管理番号（URL）列を含める</span>
+            </label>
+            <label class="inline-check">
+              <input type="checkbox" id="opt-print-memo" checked>
+              <span>手書きメモ・改定価格欄を追加する</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="print-preview-summary" style="padding:10px 12px; background-color:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius); font-size:12px;"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="modal-print">キャンセル</button>
+        <button type="button" class="btn btn-primary" id="btn-execute-print"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Modal 2: Help & Guide (HelpInspectorPlugin)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-help">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modal-help-title">使い方・項目ガイド</h3>
+        <button type="button" class="btn btn-sm" data-close="modal-help" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body" id="help-modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" data-close="modal-help">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Modal 3: Microkernel Plugin Inspector (HelpInspectorPlugin)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-inspector">
+    <div class="modal-dialog" style="max-width:680px;">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modal-inspector-title">Plugin Inspector</h3>
+        <button type="button" class="btn btn-sm" data-close="modal-inspector" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body" id="inspector-modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" data-close="modal-inspector">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Modal 4: Custom Confirmation Dialog (Zero native confirm/alert)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-confirm">
+    <div class="modal-dialog" style="max-width:420px;">
+      <div class="modal-head">
+        <h3 class="modal-title" id="confirm-title">確認</h3>
+        <button type="button" class="btn btn-sm" data-close="modal-confirm" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" style="margin:0; font-size:13px;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="modal-confirm">キャンセル</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-ok">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-region" id="toast-region"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         UTILITY HELPERS
+         ====================================================================== */
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function debounce(fn, delay) {
+        let timer = null;
+        return function (...args) {
+          clearTimeout(timer);
+          timer = setTimeout(() => fn.apply(this, args), delay);
+        };
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function formatYen(val) {
+        if (val === null || val === undefined || isNaN(val)) return '-';
+        return `¥${Number(val).toLocaleString()}`;
+      }
+
+      function formatTimestamp(d = new Date()) {
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      /* ======================================================================
+         UNIFIED CUSTOM SVG ICON SYSTEM (Zero Emoji Anywhere)
+         ====================================================================== */
+      const Icons = {
+        svg(paths, cls = 'icon') {
+          return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+        },
+        upload(cls)       { return this.svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>', cls); },
+        fileCheck(cls)    { return this.svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/>', cls); },
+        swap(cls)         { return this.svg('<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>', cls); },
+        alert(cls)        { return this.svg('<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>', cls); },
+        check(cls)        { return this.svg('<polyline points="20 6 9 17 4 12"/>', cls); },
+        search(cls)       { return this.svg('<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>', cls); },
+        print(cls)        { return this.svg('<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>', cls); },
+        download(cls)     { return this.svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>', cls); },
+        saveJson(cls)     { return this.svg('<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>', cls); },
+        loadJson(cls)     { return this.svg('<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>', cls); },
+        trash(cls)        { return this.svg('<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>', cls); },
+        help(cls)         { return this.svg('<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>', cls); },
+        settings(cls)     { return this.svg('<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/>', cls); },
+        plugins(cls)      { return this.svg('<path d="M12 2v6"/><path d="M12 16v6"/><path d="M4.93 4.93l4.24 4.24"/><path d="M14.83 14.83l4.24 4.24"/><path d="M2 12h6"/><path d="M16 12h6"/><path d="M4.93 19.07l4.24-4.24"/><path d="M14.83 9.17l4.24-4.24"/>', cls); },
+        trendUp(cls)      { return this.svg('<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>', cls); },
+        trendDown(cls)    { return this.svg('<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>', cls); },
+        equalPause(cls)   { return this.svg('<circle cx="12" cy="12" r="9"/><line x1="10" y1="9" x2="10" y2="15"/><line x1="14" y1="9" x2="14" y2="15"/>', cls); },
+        plusCircle(cls)   { return this.svg('<circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>', cls); },
+        minusCircle(cls)  { return this.svg('<circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/>', cls); },
+        layers(cls)       { return this.svg('<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>', cls); },
+        chevronLeft(cls)  { return this.svg('<polyline points="15 18 9 12 15 6"/>', cls); },
+        chevronRight(cls) { return this.svg('<polyline points="9 18 15 12 9 6"/>', cls); },
+        chevronDown(cls)  { return this.svg('<polyline points="6 9 12 15 18 9"/>', cls); },
+        chevronUp(cls)    { return this.svg('<polyline points="18 15 12 9 6 15"/>', cls); },
+        reset(cls)        { return this.svg('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>', cls); },
+        fileText(cls)     { return this.svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>', cls); },
+        sort(cls)         { return this.svg('<path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>', cls); },
+        sortAsc(cls)      { return this.svg('<path d="m7 14 5-5 5 5"/>', cls); },
+        sortDesc(cls)     { return this.svg('<path d="m7 10 5 5 5-5"/>', cls); }
+      };
+
+      /* ======================================================================
+         ZERO-DEPENDENCY ENCODING AUTO-DETECTOR & FAST RFC-4180 CSV ENGINE
+         ====================================================================== */
+      const LocalCodec = {
+        sjisDecoder: new TextDecoder('shift_jis'),
+        utf8Decoder: new TextDecoder('utf-8'),
+        utf8FatalDecoder: new TextDecoder('utf-8', { fatal: true }),
+
+        decode(uint8Array) {
+          if (
+            uint8Array.length >= 3 &&
+            uint8Array[0] === 0xEF &&
+            uint8Array[1] === 0xBB &&
+            uint8Array[2] === 0xBF
+          ) {
+            return {
+              text: this.utf8Decoder.decode(uint8Array.subarray(3)),
+              encoding: 'UTF-8 (BOM)'
+            };
+          }
+
+          let hasNonAscii = false;
+          const scanLen = Math.min(uint8Array.length, 65536);
+          for (let i = 0; i < scanLen; i++) {
+            if (uint8Array[i] >= 0x80) {
+              hasNonAscii = true;
+              break;
+            }
+          }
+
+          if (hasNonAscii) {
+            try {
+              return {
+                text: this.utf8FatalDecoder.decode(uint8Array),
+                encoding: 'UTF-8'
+              };
+            } catch (_) {
+              // Fall through to Shift-JIS (CP932)
+            }
+          }
+
+          return {
+            text: this.sjisDecoder.decode(uint8Array),
+            encoding: 'Shift-JIS (CP932)'
+          };
+        }
+      };
+
+      const FastCSV = {
+        parseWithHeaders(text) {
+          const matrix = this.parseMatrix(text);
+          if (matrix.length === 0) return { headers: [], rows: [] };
+          const rawHeaders = matrix[0].map((h) => h.trim());
+          const headers = rawHeaders.filter((h) => h !== '');
+          const rows = [];
+          for (let r = 1; r < matrix.length; r++) {
+            const cells = matrix[r];
+            const obj = {};
+            for (let c = 0; c < rawHeaders.length; c++) {
+              const key = rawHeaders[c];
+              if (!key) continue;
+              obj[key] = cells[c] !== undefined ? cells[c] : '';
+            }
+            rows.push(obj);
+          }
+          return { headers, rows };
+        },
+
+        parseMatrix(text) {
+          if (!text) return [];
+          const src = text.charCodeAt(0) === 0xFEFF ? text.slice(1) : text;
+          const len = src.length;
+          const rows = [];
+          let row = [];
+          let i = 0;
+
+          while (i < len) {
+            const ch = src.charCodeAt(i);
+            if (ch === 34) { // '"' Quoted field
+              i++;
+              let field = '';
+              let segStart = i;
+              while (i < len) {
+                if (src.charCodeAt(i) === 34) {
+                  if (i + 1 < len && src.charCodeAt(i + 1) === 34) {
+                    field += src.slice(segStart, i + 1);
+                    i += 2;
+                    segStart = i;
+                  } else {
+                    field += src.slice(segStart, i);
+                    i++;
+                    break;
+                  }
+                } else {
+                  i++;
+                }
+              }
+              row.push(field);
+              if (i < len) {
+                const next = src.charCodeAt(i);
+                if (next === 44) { // ','
+                  i++;
+                  if (i === len) row.push('');
+                } else if (next === 13) { // '\r'
+                  i++;
+                  if (i < len && src.charCodeAt(i) === 10) i++;
+                  rows.push(row);
+                  row = [];
+                } else if (next === 10) { // '\n'
+                  i++;
+                  rows.push(row);
+                  row = [];
+                }
+              }
+            } else {
+              const start = i;
+              while (i < len) {
+                const c = src.charCodeAt(i);
+                if (c === 44 || c === 13 || c === 10) break;
+                i++;
+              }
+              row.push(src.slice(start, i));
+              if (i < len) {
+                const delim = src.charCodeAt(i);
+                if (delim === 44) {
+                  i++;
+                  if (i === len) row.push('');
+                } else if (delim === 13) {
+                  i++;
+                  if (i < len && src.charCodeAt(i) === 10) i++;
+                  rows.push(row);
+                  row = [];
+                } else if (delim === 10) {
+                  i++;
+                  rows.push(row);
+                  row = [];
+                }
+              }
+            }
+          }
+
+          if (row.length > 0) rows.push(row);
+          while (rows.length > 0 && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') {
+            rows.pop();
+          }
+          return rows;
+        },
+
+        serialize(headers, rowObjects) {
+          const esc = (v) => {
+            const s = v == null ? '' : String(v);
+            if (s.includes('"') || s.includes(',') || s.includes('\n') || s.includes('\r')) {
+              return '"' + s.replace(/"/g, '""') + '"';
+            }
+            return s;
+          };
+          const lines = new Array(rowObjects.length + 1);
+          lines[0] = headers.map(esc).join(',');
+          for (let r = 0; r < rowObjects.length; r++) {
+            const obj = rowObjects[r];
+            lines[r + 1] = headers.map((h) => esc(obj[h])).join(',');
+          }
+          return lines.join('\r\n') + '\r\n';
+        }
+      };
+
+      /* ======================================================================
+         MICROKERNEL CORE (EventBus + State Store + Plugin Registry)
+         ====================================================================== */
+      const STORAGE_KEY = 'nefuda_checked_items';
+
+      class Kernel {
+        constructor() {
+          this.listeners = new Map();
+          this.plugins = [];
+          this.icons = Icons;
+          this.codec = LocalCodec;
+          this.csv = FastCSV;
+          this._confirmCallback = null;
+          this._booted = false;
+
+          let savedChecked = {};
+          try {
+            savedChecked = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          } catch (_) {
+            savedChecked = {};
+          }
+
+          this.state = {
+            oldFile: null, // { name, size, encoding, headers, rowCount, rows }
+            newFile: null, // { name, size, encoding, headers, rowCount, rows }
+            dateWarning: false,
+            mapping: {
+              separate: false,
+              expanded: false,
+              old: { key: '', itemNum: '', sku: '', price: '', name: '' },
+              new: { key: '', itemNum: '', sku: '', price: '', name: '' }
+            },
+            results: [],
+            counts: { ALL: 0, SAME: 0, UP: 0, DOWN: 0, NEW: 0, DEL: 0 },
+            filtered: [],
+            statusFilter: 'ALL',
+            workFilter: 'ALL',
+            searchQuery: '',
+            sortCol: null,
+            sortAsc: false,
+            page: 1,
+            pageSize: 200,
+            checkedMap: savedChecked
+          };
+        }
+
+        on(event, handler) {
+          if (!this.listeners.has(event)) this.listeners.set(event, new Set());
+          this.listeners.get(event).add(handler);
+        }
+
+        off(event, handler) {
+          if (this.listeners.has(event)) this.listeners.get(event).delete(handler);
+        }
+
+        emit(event, payload) {
+          const set = this.listeners.get(event);
+          if (!set) return;
+          for (const fn of set) {
+            try {
+              fn(payload);
+            } catch (err) {
+              console.error(`[NefudaKernel] Event "${event}" error:`, err);
+            }
+          }
+        }
+
+        getState() {
+          return this.state;
+        }
+
+        setState(patch, silent = false) {
+          Object.assign(this.state, patch);
+          if (!silent) this.emit('state:changed', patch);
+        }
+
+        registerPlugin(plugin) {
+          if (!plugin || !plugin.id || typeof plugin.init !== 'function') {
+            throw new Error('Plugin requires an "id" and an "init(kernel)" function.');
+          }
+          this.plugins.push(plugin);
+          if (this._booted) {
+            plugin.init(this);
+            this._updatePluginCount();
+            this.emit('plugins:changed');
+          }
+        }
+
+        getPlugins() {
+          return [...this.plugins];
+        }
+
+        saveCheckedMap() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state.checkedMap));
+          } catch (_) {}
+        }
+
+        toast(message, type = 'info') {
+          const region = document.getElementById('toast-region');
+          if (!region) return;
+          const el = document.createElement('div');
+          el.className = `toast ${type === 'error' ? 'error' : ''}`;
+          el.textContent = message;
+          region.appendChild(el);
+          setTimeout(() => el.remove(), 3500);
+        }
+
+        confirmDialog(title, message, onConfirm) {
+          document.getElementById('confirm-title').textContent = title;
+          document.getElementById('confirm-message').textContent = message;
+          this._confirmCallback = onConfirm;
+          document.getElementById('modal-confirm').classList.add('open');
+        }
+
+        _updatePluginCount() {
+          const el = document.getElementById('footer-plugin-count');
+          if (el) el.textContent = `登録プラグイン: ${this.plugins.length}`;
+        }
+
+        boot() {
+          this._bindGlobalModals();
+          for (const p of this.plugins) {
+            p.init(this);
+          }
+          this._booted = true;
+          this._updatePluginCount();
+          this.emit('kernel:ready');
+        }
+
+        _bindGlobalModals() {
+          document.addEventListener('click', (e) => {
+            const closeBtn = e.target.closest('[data-close]');
+            if (closeBtn) {
+              document.getElementById(closeBtn.dataset.close).classList.remove('open');
+            } else if (e.target.classList.contains('modal-backdrop')) {
+              e.target.classList.remove('open');
+            }
+          });
+
+          document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+            document.getElementById('modal-confirm').classList.remove('open');
+            if (typeof this._confirmCallback === 'function') {
+              const cb = this._confirmCallback;
+              this._confirmCallback = null;
+              cb();
+            }
+          });
+        }
+      }
+
+      /* ======================================================================
+         PLUGIN 1: CsvLoaderPlugin
+         Dual dropzones, filename date reversal warning, RMS & Cross-Format samples.
+         ====================================================================== */
+      const CsvLoaderPlugin = {
+        id: 'CsvLoaderPlugin',
+        name: '新旧CSV読込・日付逆転チェック',
+        description: 'Shift-JIS/UTF-8自動判定、ファイル名日付の左右逆転警告・入替、サンプルCSV読込',
+        init(kernel) {
+          const dzOld = document.getElementById('dz-old');
+          const dzNew = document.getElementById('dz-new');
+          const inputOld = document.getElementById('file-old');
+          const inputNew = document.getElementById('file-new');
+          const infoOld = document.getElementById('info-old');
+          const infoNew = document.getElementById('info-new');
+          const iconOld = document.getElementById('dz-icon-old');
+          const iconNew = document.getElementById('dz-icon-new');
+          const warnBanner = document.getElementById('date-warning-banner');
+          const warnText = document.getElementById('date-warning-text');
+          const btnSwap = document.getElementById('btn-swap-files');
+          const btnSample = document.getElementById('btn-sample');
+          const btnSampleEmpty = document.getElementById('btn-sample-empty');
+          const btnCrossSample = document.getElementById('btn-cross-sample');
+          const btnCrossSampleEmpty = document.getElementById('btn-cross-sample-empty');
+          const emptyIconWrap = document.getElementById('empty-icon-wrap');
+
+          btnSample.innerHTML = `${kernel.icons.fileText('icon icon-sm')} サンプルCSV読込`;
+          btnSampleEmpty.innerHTML = `${kernel.icons.fileText('icon icon-sm')} サンプルCSV読込（楽天RMS）`;
+          btnCrossSample.innerHTML = `${kernel.icons.swap('icon icon-sm')} 別形式CSV比較`;
+          btnCrossSampleEmpty.innerHTML = `${kernel.icons.swap('icon icon-sm')} 別形式CSV比較（RMS vs 価格表）`;
+          btnSwap.innerHTML = `${kernel.icons.swap('icon icon-sm')} 左右を入れ替える`;
+          emptyIconWrap.innerHTML = kernel.icons.layers('icon icon-lg');
+
+          const extractDate = (name) => {
+            if (!name) return null;
+            const m1 = name.match(/20\d{6}/);
+            if (m1) return parseInt(m1[0], 10);
+            const m2 = name.match(/20\d{2}[-_/]\d{2}[-_/]\d{2}/);
+            if (m2) return parseInt(m2[0].replace(/[-_/]/g, ''), 10);
+            return null;
+          };
+
+          const renderFileCards = () => {
+            const { oldFile, newFile } = kernel.state;
+
+            let isReversed = false;
+            if (oldFile && newFile) {
+              const dOld = extractDate(oldFile.name);
+              const dNew = extractDate(newFile.name);
+              if (dOld && dNew && dOld > dNew) isReversed = true;
+            }
+            kernel.state.dateWarning = isReversed;
+
+            const renderOne = (fileObj, dz, infoEl, iconEl) => {
+              dz.classList.toggle('loaded', !!fileObj && !isReversed);
+              dz.classList.toggle('warning', !!fileObj && isReversed);
+              if (!fileObj) {
+                iconEl.innerHTML = kernel.icons.upload('icon icon-lg');
+                infoEl.innerHTML = '<span style="color:var(--text-muted);">未選択</span>';
+                return;
+              }
+              iconEl.innerHTML = isReversed
+                ? kernel.icons.alert('icon icon-lg')
+                : kernel.icons.fileCheck('icon icon-lg');
+              infoEl.innerHTML = `
+                <span class="mono">${escapeHtml(fileObj.name)}</span>
+                <span class="badge">${formatBytes(fileObj.size)}</span>
+                <span class="badge">${escapeHtml(fileObj.encoding)}</span>
+                <span class="badge">${fileObj.rowCount.toLocaleString()}行 / ${fileObj.headers.length}列</span>
+              `;
+            };
+
+            renderOne(oldFile, dzOld, infoOld, iconOld);
+            renderOne(newFile, dzNew, infoNew, iconNew);
+
+            if (isReversed) {
+              warnBanner.classList.add('visible');
+              warnText.innerHTML = `${kernel.icons.alert('icon')} ファイル名の日付が左右逆になっています（左が新しい日付・右が古い日付）。`;
+            } else {
+              warnBanner.classList.remove('visible');
+            }
+          };
+
+          const loadFile = async (file, slot) => {
+            try {
+              const buf = await file.arrayBuffer();
+              const { text, encoding } = kernel.codec.decode(new Uint8Array(buf));
+              const { headers, rows } = kernel.csv.parseWithHeaders(text);
+              const meta = {
+                name: file.name,
+                size: file.size,
+                encoding,
+                headers,
+                rowCount: rows.length,
+                rows
+              };
+
+              if (slot === 'old') kernel.state.oldFile = meta;
+              else kernel.state.newFile = meta;
+
+              renderFileCards();
+              kernel.toast(`${file.name} を読み込みました（${rows.length.toLocaleString()}行 / ${headers.length}列）。`);
+              kernel.emit('files:updated');
+            } catch (err) {
+              console.error(err);
+              kernel.toast(`${file.name} の読み込みに失敗しました。`, 'error');
+            }
+          };
+
+          const bindDropzone = (dz, input, slot) => {
+            input.addEventListener('change', (e) => {
+              if (e.target.files && e.target.files[0]) {
+                loadFile(e.target.files[0], slot);
+                input.value = '';
+              }
+            });
+            ['dragenter', 'dragover'].forEach((ev) => {
+              dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+            });
+            ['dragleave', 'drop'].forEach((ev) => {
+              dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('dragover'); });
+            });
+            dz.addEventListener('drop', (e) => {
+              if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+                loadFile(e.dataTransfer.files[0], slot);
+              }
+            });
+          };
+
+          bindDropzone(dzOld, inputOld, 'old');
+          bindDropzone(dzNew, inputNew, 'new');
+
+          btnSwap.addEventListener('click', () => {
+            if (!kernel.state.oldFile || !kernel.state.newFile) return;
+            const tmp = kernel.state.oldFile;
+            kernel.state.oldFile = kernel.state.newFile;
+            kernel.state.newFile = tmp;
+            renderFileCards();
+            kernel.emit('files:updated');
+            kernel.toast('旧データと新データを入れ替えました。');
+          });
+
+          // Standard Rakuten RMS Sample Loader
+          const loadRmsSample = () => {
+            const headers = ['商品管理番号（商品URL）', '商品番号', '商品名', 'SKU管理番号', '通常購入販売価格'];
+            const oldRows = [
+              { '商品管理番号（商品URL）': 'shinsei-locksheet-1x30', '商品番号': 'SS-LS-1030', '商品名': '【送料無料】シンセイ ロックシート 黒 1m×30m 強力防草シート', 'SKU管理番号': '', '通常購入販売価格': '' },
+              { '商品管理番号（商品URL）': 'shinsei-locksheet-1x30', '商品番号': '', '商品名': '', 'SKU管理番号': 'SS-LS-1030-BLK', '通常購入販売価格': '7980' },
+              { '商品管理番号（商品URL）': 'shinsei-locksheet-1x30', '商品番号': '', '商品名': '', 'SKU管理番号': 'SS-LS-1030-GRN', '通常購入販売価格': '8280' },
+              { '商品管理番号（商品URL）': 'takemura-dm5', '商品番号': 'TK-DM5', '商品名': '竹村電機製作所 土壌酸度計 DM-5 電池不要 pH・水分計', 'SKU管理番号': '', '通常購入販売価格': '' },
+              { '商品管理番号（商品URL）': 'takemura-dm5', '商品番号': '', '商品名': '', 'SKU管理番号': 'TK-DM5-STD', '通常購入販売価格': '11800' },
+              { '商品管理番号（商品URL）': 'kome-guard-30kg', '商品番号': 'KG-30', '商品名': '米ガード 30kg用 脱酸素剤セット 玄米・白米の長期保存袋', 'SKU管理番号': '', '通常購入販売価格': '' },
+              { '商品管理番号（商品URL）': 'kome-guard-30kg', '商品番号': '', '商品名': '', 'SKU管理番号': 'KG-30-1P', '通常購入販売価格': '1480' },
+              { '商品管理番号（商品URL）': 'kome-guard-30kg', '商品番号': '', '商品名': '', 'SKU管理番号': 'KG-30-5P', '通常購入販売価格': '6400' },
+              { '商品管理番号（商品URL）': 'kome-guard-30kg', '商品番号': '', '商品名': '', 'SKU管理番号': 'KG-30-10P', '通常購入販売価格': '11900' },
+              { '商品管理番号（商品URL）': 'efence-wire-500m', '商品番号': 'EF-W500', '商品名': '電気柵用 ポリワイヤー 500m巻 イノシシ・シカ獣害対策', 'SKU管理番号': '', '通常購入販売価格': '' },
+              { '商品管理番号（商品URL）': 'efence-wire-500m', '商品番号': '', '商品名': '', 'SKU管理番号': 'EF-W500-ORG', '通常購入販売価格': '4280' },
+              { '商品管理番号（商品URL）': 'old-sprayer-5l', '商品番号': 'SP-5000', '商品名': '手動蓄圧式噴霧器 5L 旧モデル（廃番予定）', 'SKU管理番号': '', '通常購入販売価格': '' },
+              { '商品管理番号（商品URL）': 'old-sprayer-5l', '商品番号': '', '商品名': '', 'SKU管理番号': 'SP-5000-STD', '通常購入販売価格': '3680' }
+            ];
+
+            const newRows = [
+              { '商品管理番号（商品URL）': 'shinsei-locksheet-1x30', '商品番号': 'SS-LS-1030', '商品名': '【送料無料】シンセイ ロックシート 黒 1m×30m 強力防草シート', 'SKU管理番号': '', '通常購入販売価格': '' },
+              { '商品管理番号（商品URL）': 'shinsei-locksheet-1x30', '商品番号': '', '商品名': '', 'SKU管理番号': 'SS-LS-1030-BLK', '通常購入販売価格': '8580' },
+              { '商品管理番号（商品URL）': 'shinsei-locksheet-1x30', '商品番号': '', '商品名': '', 'SKU管理番号': 'SS-LS-1030-GRN', '通常購入販売価格': '8280' },
+              { '商品管理番号（商品URL）': 'takemura-dm5', '商品番号': 'TK-DM5', '商品名': '竹村電機製作所 土壌酸度計 DM-5 電池不要 pH・水分計', 'SKU管理番号': '', '通常購入販売価格': '' },
+              { '商品管理番号（商品URL）': 'takemura-dm5', '商品番号': '', '商品名': '', 'SKU管理番号': 'TK-DM5-STD', '通常購入販売価格': '11800' },
+              { '商品管理番号（商品URL）': 'kome-guard-30kg', '商品番号': 'KG-30', '商品名': '米ガード 30kg用 脱酸素剤セット 玄米・白米の長期保存袋', 'SKU管理番号': '', '通常購入販売価格': '' },
+              { '商品管理番号（商品URL）': 'kome-guard-30kg', '商品番号': '', '商品名': '', 'SKU管理番号': 'KG-30-1P', '通常購入販売価格': '1580' },
+              { '商品管理番号（商品URL）': 'kome-guard-30kg', '商品番号': '', '商品名': '', 'SKU管理番号': 'KG-30-5P', '通常購入販売価格': '6400' },
+              { '商品管理番号（商品URL）': 'kome-guard-30kg', '商品番号': '', '商品名': '', 'SKU管理番号': 'KG-30-10P', '通常購入販売価格': '12800' },
+              { '商品管理番号（商品URL）': 'efence-wire-500m', '商品番号': 'EF-W500', '商品名': '電気柵用 ポリワイヤー 500m巻 イノシシ・シカ獣害対策', 'SKU管理番号': '', '通常購入販売価格': '' },
+              { '商品管理番号（商品URL）': 'efence-wire-500m', '商品番号': '', '商品名': '', 'SKU管理番号': 'EF-W500-ORG', '通常購入販売価格': '3980' },
+              { '商品管理番号（商品URL）': 'new-sprayer-7l', '商品番号': 'SP-7000', '商品名': '【新型】手動蓄圧式噴霧器 7L ロングノズル付', 'SKU管理番号': '', '通常購入販売価格': '' },
+              { '商品管理番号（商品URL）': 'new-sprayer-7l', '商品番号': '', '商品名': '', 'SKU管理番号': 'SP-7000-PRO', '通常購入販売価格': '4980' }
+            ];
+
+            kernel.state.oldFile = {
+              name: 'normal-item_20261101.csv',
+              size: 4620,
+              encoding: 'Shift-JIS (CP932)',
+              headers,
+              rowCount: oldRows.length,
+              rows: oldRows
+            };
+            kernel.state.newFile = {
+              name: 'normal-item_20261201.csv',
+              size: 4780,
+              encoding: 'Shift-JIS (CP932)',
+              headers,
+              rowCount: newRows.length,
+              rows: newRows
+            };
+
+            renderFileCards();
+            kernel.emit('files:updated');
+            kernel.toast('楽天RMSサンプルCSV（新旧2ファイル）を読み込みました。');
+          };
+
+          // Cross-format Sample Loader (Old: Rakuten RMS vs New: Manufacturer Price List)
+          const loadCrossFormatSample = () => {
+            const oldHeaders = ['商品管理番号（商品URL）', '商品番号', '商品名', '通常購入販売価格'];
+            const oldRows = [
+              { '商品管理番号（商品URL）': 'item-a100', '商品番号': 'A-100', '商品名': 'アルミ収穫コンテナ 20L', '通常購入販売価格': '3200' },
+              { '商品管理番号（商品URL）': 'item-b200', '商品番号': 'B-200', '商品名': 'ステンレス園芸ハサミ 180mm', '通常購入販売価格': '2480' },
+              { '商品管理番号（商品URL）': 'item-c300', '商品番号': 'C-300', '商品名': '耐候性マルチシート 95cm×50m', '通常購入販売価格': '1980' },
+              { '商品管理番号（商品URL）': 'item-d400', '商品番号': 'D-400', '商品名': '防獣ネット 1.5m×50m', '通常購入販売価格': '5400' }
+            ];
+
+            const newHeaders = ['code', '品番', '品名', '売価(税込)'];
+            const newRows = [
+              { 'code': 'item-a100', '品番': 'A-100', '品名': 'アルミ収穫コンテナ 20L', '売価(税込)': '3520' },
+              { 'code': 'item-b200', '品番': 'B-200', '品名': 'ステンレス園芸ハサミ 180mm', '売価(税込)': '2480' },
+              { 'code': 'item-c300', '品番': 'C-300', '品名': '耐候性マルチシート 95cm×50m', '売価(税込)': '1880' },
+              { 'code': 'item-e500', '品番': 'E-500', '品名': '【新製品】軽量アルミ三脚 6尺', '売価(税込)': '14800' }
+            ];
+
+            kernel.state.oldFile = {
+              name: 'rakuten_rms_20261101.csv',
+              size: 1420,
+              encoding: 'Shift-JIS (CP932)',
+              headers: oldHeaders,
+              rowCount: oldRows.length,
+              rows: oldRows
+            };
+            kernel.state.newFile = {
+              name: 'maker_pricelist_20261201.csv',
+              size: 1380,
+              encoding: 'UTF-8',
+              headers: newHeaders,
+              rowCount: newRows.length,
+              rows: newRows
+            };
+
+            renderFileCards();
+            kernel.emit('files:updated');
+            kernel.toast('別形式サンプル（楽天RMS vs メーカー価格表）を読み込みました。');
+          };
+
+          btnSample.addEventListener('click', loadRmsSample);
+          btnSampleEmpty.addEventListener('click', loadRmsSample);
+          btnCrossSample.addEventListener('click', loadCrossFormatSample);
+          btnCrossSampleEmpty.addEventListener('click', loadCrossFormatSample);
+
+          renderFileCards();
+        }
+      };
+
+      /* ======================================================================
+         PLUGIN 2: ColumnMapperPlugin
+         Collapsible column mapping bar with auto-detection & separate Old/New mode.
+         ====================================================================== */
+      const ColumnMapperPlugin = {
+        id: 'ColumnMapperPlugin',
+        name: '列マッピング設定（自動推定＋手動切替）',
+        description: '楽天RMS・Yahoo!・メーカー価格表の列名を自動推定し、旧・新別々の列指定にも対応',
+        init(kernel) {
+          const panel = document.getElementById('mapper-panel');
+          const titleLabel = document.getElementById('mapper-title-label');
+          const summaryPill = document.getElementById('mapper-summary-pill');
+          const btnToggle = document.getElementById('btn-toggle-mapper');
+          const warnBanner = document.getElementById('mapper-warning-banner');
+          const warnText = document.getElementById('mapper-warning-text');
+          const chkSeparate = document.getElementById('chk-separate-mapping');
+          const btnReset = document.getElementById('btn-reset-mapping');
+          const fieldsContainer = document.getElementById('mapper-fields-container');
+
+          titleLabel.innerHTML = `${kernel.icons.settings('icon icon-sm')} 列マッピング設定`;
+          btnReset.innerHTML = `${kernel.icons.reset('icon icon-sm')} 自動推定に戻す`;
+
+          const DICT = {
+            key: {
+              exact: ['商品管理番号（商品URL）', '商品管理番号', '商品URL', 'code', '商品コード', '品番', 'メーカー品番', 'JAN', 'JANコード', 'コントロールコラム', 'ID'],
+              partial: ['管理番号', 'code', '品番', 'jan', 'id']
+            },
+            itemNum: {
+              exact: ['商品番号', '型番', 'メーカー品番', '品番', 'product-code', 'JAN', 'JANコード'],
+              partial: ['商品番号', '型番', '品番', 'jan']
+            },
+            sku: {
+              exact: ['SKU管理番号', 'システム連携用SKU番号', 'SKUコード', 'sub-code', 'sku', 'バリエーションコード', '枝番'],
+              partial: ['sku', 'sub-code']
+            },
+            price: {
+              exact: ['通常購入販売価格', '販売価格', 'price', '売価', '税込価格', '税抜価格', '単価', '上代', '卸値', '価格', '原価'],
+              partial: ['価格', 'price', '売価', '単価', '上代', '税込', '原価']
+            },
+            name: {
+              exact: ['商品名', '商品タイトル', 'name', '品名', 'アイテム名', '製品名'],
+              partial: ['商品名', '品名', 'name', 'title']
+            }
+          };
+
+          const FIELD_DEFS = [
+            { id: 'key',     label: '商品管理番号/URL', required: true },
+            { id: 'itemNum', label: '商品番号/品番',   required: false },
+            { id: 'sku',     label: 'SKU管理番号',     required: false },
+            { id: 'price',   label: '価格列',          required: true },
+            { id: 'name',    label: '商品名',          required: false }
+          ];
+
+          const detectColumn = (headers, spec, excludeSet = new Set()) => {
+            if (!headers || headers.length === 0) return '';
+            for (const cand of spec.exact) {
+              if (headers.includes(cand) && !excludeSet.has(cand)) return cand;
+            }
+            const lowerHeaders = headers.map((h) => h.toLowerCase());
+            for (const cand of spec.exact) {
+              const idx = lowerHeaders.indexOf(cand.toLowerCase());
+              if (idx >= 0 && !excludeSet.has(headers[idx])) return headers[idx];
+            }
+            for (const part of spec.partial) {
+              const p = part.toLowerCase();
+              const idx = lowerHeaders.findIndex((h, i) => h.includes(p) && !excludeSet.has(headers[i]));
+              if (idx >= 0) return headers[idx];
+            }
+            return '';
+          };
+
+          const autoDetectForHeaders = (headers) => {
+            const key = detectColumn(headers, DICT.key);
+            const sku = detectColumn(headers, DICT.sku, new Set([key]));
+            const price = detectColumn(headers, DICT.price, new Set([key, sku]));
+            const itemNum = detectColumn(headers, DICT.itemNum);
+            const name = detectColumn(headers, DICT.name, new Set([key, sku, price]));
+            return { key, itemNum, sku, price, name };
+          };
+
+          const runAutoDetect = () => {
+            const { oldFile, newFile } = kernel.state;
+            if (!oldFile && !newFile) {
+              panel.classList.remove('visible');
+              return;
+            }
+
+            const oldMap = oldFile ? autoDetectForHeaders(oldFile.headers) : { key: '', itemNum: '', sku: '', price: '', name: '' };
+            const newMap = newFile ? autoDetectForHeaders(newFile.headers) : { key: '', itemNum: '', sku: '', price: '', name: '' };
+
+            let separate = false;
+            if (oldFile && newFile) {
+              if (
+                oldMap.key !== newMap.key ||
+                oldMap.price !== newMap.price ||
+                oldMap.sku !== newMap.sku ||
+                oldMap.name !== newMap.name
+              ) {
+                separate = true;
+              }
+            }
+
+            const missingRequired =
+              (oldFile && (!oldMap.key || !oldMap.price)) ||
+              (newFile && (!newMap.key || !newMap.price));
+
+            kernel.state.mapping.old = oldMap;
+            kernel.state.mapping.new = newMap;
+            kernel.state.mapping.separate = separate;
+            if (missingRequired || separate) {
+              kernel.state.mapping.expanded = true;
+            }
+
+            renderMapper();
+            kernel.emit('mapping:changed');
+          };
+
+          const buildSelectHtml = (headers, selectedVal, side, fieldId, isRequired) => {
+            const missingCls = isRequired && !selectedVal ? 'missing' : '';
+            const opts = [
+              `<option value="">${isRequired ? '（未選択 — 必須）' : '（指定なし）'}</option>`,
+              ...headers.map(
+                (h) => `<option value="${escapeHtml(h)}" ${h === selectedVal ? 'selected' : ''}>${escapeHtml(h)}</option>`
+              )
+            ].join('');
+            return `<select class="map-select ${missingCls}" data-side="${side}" data-field="${fieldId}">${opts}</select>`;
+          };
+
+          const renderMapper = () => {
+            const { oldFile, newFile, mapping } = kernel.state;
+            if (!oldFile && !newFile) {
+              panel.classList.remove('visible');
+              return;
+            }
+            panel.classList.add('visible');
+            panel.classList.toggle('expanded', mapping.expanded);
+            chkSeparate.checked = mapping.separate;
+
+            btnToggle.innerHTML = mapping.expanded
+              ? `${kernel.icons.chevronUp('icon icon-sm')} 閉じる`
+              : `${kernel.icons.chevronDown('icon icon-sm')} 列を変更する`;
+
+            const missingOld = oldFile && (!mapping.old.key || !mapping.old.price);
+            const missingNew = newFile && (!mapping.new.key || !mapping.new.price);
+            const hasMissing = missingOld || missingNew;
+
+            summaryPill.classList.toggle('error', !!hasMissing);
+            if (hasMissing) {
+              summaryPill.innerHTML = `${kernel.icons.alert('icon icon-sm')} 必須列（商品管理番号 / 価格列）が未設定です。プルダウンから選択してください。`;
+            } else if (mapping.separate && oldFile && newFile) {
+              summaryPill.innerHTML = `
+                <span>旧: ${escapeHtml(mapping.old.key)} / ${escapeHtml(mapping.old.price)}</span>
+                <span style="color:var(--border-strong);">|</span>
+                <span>新: ${escapeHtml(mapping.new.key)} / ${escapeHtml(mapping.new.price)}</span>
+              `;
+            } else {
+              const active = oldFile ? mapping.old : mapping.new;
+              summaryPill.innerHTML = `
+                <span>キー: ${escapeHtml(active.key || '-')}</span>
+                <span>/ SKU: ${escapeHtml(active.sku || 'なし')}</span>
+                <span>/ 価格: ${escapeHtml(active.price || '-')}</span>
+              `;
+            }
+
+            if (hasMissing) {
+              warnBanner.classList.add('visible');
+              warnText.innerHTML = `${kernel.icons.alert('icon icon-sm')} 必須列を自動推定できなかったため、手動で列を選択してください。`;
+            } else {
+              warnBanner.classList.remove('visible');
+            }
+
+            if (!mapping.separate) {
+              const unifiedHeaders = Array.from(
+                new Set([...(oldFile ? oldFile.headers : []), ...(newFile ? newFile.headers : [])])
+              );
+              const activeMap = oldFile ? mapping.old : mapping.new;
+              fieldsContainer.innerHTML = `
+                <div class="mapper-fields-unified">
+                  ${FIELD_DEFS.map((f) => `
+                    <div class="map-field">
+                      <label>${escapeHtml(f.label)} ${f.required ? '<span class="req-tag">必須</span>' : ''}</label>
+                      ${buildSelectHtml(unifiedHeaders, activeMap[f.id], 'both', f.id, f.required)}
+                    </div>
+                  `).join('')}
+                </div>
+              `;
+            } else {
+              const oldHeaders = oldFile ? oldFile.headers : [];
+              const newHeaders = newFile ? newFile.headers : [];
+              fieldsContainer.innerHTML = `
+                <div class="mapper-fields-split">
+                  <div class="mapper-side-box">
+                    <h4 class="mapper-side-title">
+                      <span>① 旧CSVの列割当</span>
+                      <span class="badge">${escapeHtml(oldFile ? oldFile.name : '未読込')}</span>
+                    </h4>
+                    <div class="mapper-side-grid">
+                      ${FIELD_DEFS.map((f) => `
+                        <div class="map-field">
+                          <label>${escapeHtml(f.label)} ${f.required ? '<span class="req-tag">必須</span>' : ''}</label>
+                          ${buildSelectHtml(oldHeaders, mapping.old[f.id], 'old', f.id, f.required)}
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <div class="mapper-side-box">
+                    <h4 class="mapper-side-title">
+                      <span>② 新CSVの列割当</span>
+                      <span class="badge">${escapeHtml(newFile ? newFile.name : '未読込')}</span>
+                    </h4>
+                    <div class="mapper-side-grid">
+                      ${FIELD_DEFS.map((f) => `
+                        <div class="map-field">
+                          <label>${escapeHtml(f.label)} ${f.required ? '<span class="req-tag">必須</span>' : ''}</label>
+                          ${buildSelectHtml(newHeaders, mapping.new[f.id], 'new', f.id, f.required)}
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+          };
+
+          btnToggle.addEventListener('click', () => {
+            kernel.state.mapping.expanded = !kernel.state.mapping.expanded;
+            renderMapper();
+          });
+
+          chkSeparate.addEventListener('change', (e) => {
+            kernel.state.mapping.separate = e.target.checked;
+            if (!e.target.checked && kernel.state.oldFile) {
+              kernel.state.mapping.new = { ...kernel.state.mapping.old };
+            }
+            renderMapper();
+            kernel.emit('mapping:changed');
+          });
+
+          fieldsContainer.addEventListener('change', (e) => {
+            const sel = e.target.closest('.map-select');
+            if (!sel) return;
+            const side = sel.dataset.side;
+            const field = sel.dataset.field;
+            const val = sel.value;
+
+            if (side === 'both') {
+              kernel.state.mapping.old[field] = val;
+              kernel.state.mapping.new[field] = val;
+            } else {
+              kernel.state.mapping[side][field] = val;
+            }
+            renderMapper();
+            kernel.emit('mapping:changed');
+          });
+
+          btnReset.addEventListener('click', () => {
+            runAutoDetect();
+            kernel.toast('列マッピングを自動推定にリセットしました。');
+          });
+
+          kernel.on('files:updated', runAutoDetect);
+          kernel.on('comparison:emptyWarning', () => {
+            kernel.state.mapping.expanded = true;
+            renderMapper();
+            warnBanner.classList.add('visible');
+            warnText.innerHTML = `${kernel.icons.alert('icon icon-sm')} 有効な価格行が0件でした。「商品管理番号/URL」や「価格列」の指定を確認してください。`;
+          });
+        }
+      };
+
+      /* ======================================================================
+         PLUGIN 3: CompareEnginePlugin
+         Inherits parent row 商品名 / 商品番号 onto SKU child rows, computes diffs.
+         ====================================================================== */
+      const CompareEnginePlugin = {
+        id: 'CompareEnginePlugin',
+        name: '価格照合・差分計算エンジン',
+        description: '親行の商品名・商品番号をSKU行へ補完し、5区分（据え置き/値上がり/値下がり/新規/削除）と変動率を算出',
+        init(kernel) {
+          const normalizePrice = (val) => {
+            if (val === undefined || val === null || val === '') return NaN;
+            const half = String(val).replace(/[０-９．－]/g, (ch) =>
+              String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)
+            );
+            const cleaned = half.replace(/[¥￥,\s円]/g, '');
+            const num = parseFloat(cleaned);
+            return isNaN(num) ? NaN : num;
+          };
+
+          const buildMap = (rows, mapCfg) => {
+            const parentName = new Map();
+            const parentNum = new Map();
+
+            for (let i = 0; i < rows.length; i++) {
+              const r = rows[i];
+              const k = mapCfg.key ? String(r[mapCfg.key] || '').trim() : '';
+              if (!k) continue;
+              if (mapCfg.name) {
+                const nm = String(r[mapCfg.name] || '').trim();
+                if (nm && !parentName.has(k)) parentName.set(k, nm);
+              }
+              if (mapCfg.itemNum) {
+                const itn = String(r[mapCfg.itemNum] || '').trim();
+                if (itn && !parentNum.has(k)) parentNum.set(k, itn);
+              }
+            }
+
+            const out = new Map();
+            for (let i = 0; i < rows.length; i++) {
+              const r = rows[i];
+              const price = mapCfg.price ? normalizePrice(r[mapCfg.price]) : NaN;
+              if (isNaN(price)) continue;
+
+              const k = mapCfg.key ? String(r[mapCfg.key] || '').trim() : '';
+              if (!k) continue;
+              const sku = mapCfg.sku ? String(r[mapCfg.sku] || '').trim() : '';
+              const compositeKey = `${k}___${sku}`;
+
+              out.set(compositeKey, {
+                primaryKey: k,
+                sku,
+                price,
+                name: (mapCfg.name ? String(r[mapCfg.name] || '').trim() : '') || parentName.get(k) || '',
+                itemNum: (mapCfg.itemNum ? String(r[mapCfg.itemNum] || '').trim() : '') || parentNum.get(k) || ''
+              });
+            }
+            return out;
+          };
+
+          const runCompare = () => {
+            const { oldFile, newFile, mapping } = kernel.state;
+            if (!oldFile || !newFile) return;
+            if (!mapping.old.key || !mapping.old.price || !mapping.new.key || !mapping.new.price) {
+              return;
+            }
+
+            const t0 = performance.now();
+            const oldMap = buildMap(oldFile.rows, mapping.old);
+            const newMap = buildMap(newFile.rows, mapping.new);
+
+            const results = [];
+            const counts = { ALL: 0, SAME: 0, UP: 0, DOWN: 0, NEW: 0, DEL: 0 };
+
+            newMap.forEach((vNew, compKey) => {
+              if (oldMap.has(compKey)) {
+                const vOld = oldMap.get(compKey);
+                const diff = vNew.price - vOld.price;
+                const diffRate = vOld.price > 0 ? Math.round((diff / vOld.price) * 1000) / 10 : null;
+                let status = 'SAME';
+                if (diff > 0) status = 'UP';
+                else if (diff < 0) status = 'DOWN';
+                counts[status]++;
+                results.push({
+                  key: compKey,
+                  status,
+                  primaryKey: vNew.primaryKey,
+                  itemNum: vNew.itemNum || vOld.itemNum,
+                  sku: vNew.sku,
+                  name: vNew.name || vOld.name,
+                  oldPrice: vOld.price,
+                  newPrice: vNew.price,
+                  diff,
+                  diffRate
+                });
+              } else {
+                counts.NEW++;
+                results.push({
+                  key: compKey,
+                  status: 'NEW',
+                  primaryKey: vNew.primaryKey,
+                  itemNum: vNew.itemNum,
+                  sku: vNew.sku,
+                  name: vNew.name,
+                  oldPrice: null,
+                  newPrice: vNew.price,
+                  diff: null,
+                  diffRate: null
+                });
+              }
+            });
+
+            oldMap.forEach((vOld, compKey) => {
+              if (!newMap.has(compKey)) {
+                counts.DEL++;
+                results.push({
+                  key: compKey,
+                  status: 'DEL',
+                  primaryKey: vOld.primaryKey,
+                  itemNum: vOld.itemNum,
+                  sku: vOld.sku,
+                  name: vOld.name,
+                  oldPrice: vOld.price,
+                  newPrice: null,
+                  diff: null,
+                  diffRate: null
+                });
+              }
+            });
+
+            counts.ALL = results.length;
+            kernel.state.results = results;
+            kernel.state.counts = counts;
+            kernel.state.page = 1;
+
+            document.getElementById('empty-state').style.display = 'none';
+            document.getElementById('workspace-area').style.display = 'block';
+            document.getElementById('btn-print-hdr').disabled = results.length === 0;
+
+            const elapsed = Math.round(performance.now() - t0);
+            document.getElementById('footer-status').textContent =
+              `照合完了: ${results.length.toLocaleString()}件（据え置き ${counts.SAME.toLocaleString()} / 値上がり ${counts.UP.toLocaleString()} / 値下がり ${counts.DOWN.toLocaleString()}）(${elapsed}ms)`;
+
+            if (results.length === 0) {
+              kernel.emit('comparison:emptyWarning');
+            }
+            kernel.emit('comparison:done');
+          };
+
+          kernel.on('mapping:changed', runCompare);
+        }
+      };
+
+      /* ======================================================================
+         PLUGIN 4: DashboardPlugin
+         6 clickable stat cards + progress bar showing completed count & %.
+         ====================================================================== */
+      const DashboardPlugin = {
+        id: 'DashboardPlugin',
+        name: 'ダッシュボード・進捗バー',
+        description: '6区分の集計フィルタカードと完了チェック進捗バーを表示',
+        init(kernel) {
+          const kpiGrid = document.getElementById('kpi-grid');
+          const progressLabel = document.getElementById('progress-label');
+          const progressFill = document.getElementById('progress-fill');
+          const progressPct = document.getElementById('progress-pct');
+
+          const KPI_DEFS = [
+            { id: 'ALL',  label: '全件',             hint: '全比較対象',     cls: 'kpi-all',  icon: 'layers' },
+            { id: 'SAME', label: '据え置き（要確認）', hint: '旧価格 ＝ 新価格', cls: 'kpi-same', icon: 'equalPause' },
+            { id: 'UP',   label: '値上がり',         hint: '旧価格 ＜ 新価格', cls: 'kpi-up',   icon: 'trendUp' },
+            { id: 'DOWN', label: '値下がり',         hint: '旧価格 ＞ 新価格', cls: 'kpi-down', icon: 'trendDown' },
+            { id: 'NEW',  label: '新規追加',         hint: '新データのみ',   cls: 'kpi-new',  icon: 'plusCircle' },
+            { id: 'DEL',  label: '削除・旧のみ',      hint: '旧データのみ',   cls: 'kpi-del',  icon: 'minusCircle' }
+          ];
+
+          const renderKpis = () => {
+            const { counts, statusFilter } = kernel.state;
+            kpiGrid.innerHTML = KPI_DEFS.map((k) => `
+              <button type="button" class="kpi-card ${k.cls} ${statusFilter === k.id ? 'active' : ''}" data-kpi="${k.id}">
+                <div class="kpi-top">
+                  <span class="kpi-label">${escapeHtml(k.label)}</span>
+                  <span class="kpi-icon-pill">${kernel.icons[k.icon]('icon icon-sm')}</span>
+                </div>
+                <div class="kpi-value">${(counts[k.id] || 0).toLocaleString()}</div>
+                <div class="kpi-hint">${escapeHtml(k.hint)}</div>
+              </button>
+            `).join('');
+          };
+
+          const renderProgress = () => {
+            const { results, checkedMap } = kernel.state;
+            const total = results.length;
+            let done = 0;
+            for (let i = 0; i < total; i++) {
+              if (checkedMap[results[i].key]) done++;
+            }
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            progressLabel.textContent = `確認済み ${done.toLocaleString()} / ${total.toLocaleString()} 件`;
+            progressFill.style.width = `${pct}%`;
+            progressPct.textContent = `${pct}%`;
+          };
+
+          kpiGrid.addEventListener('click', (e) => {
+            const card = e.target.closest('[data-kpi]');
+            if (!card) return;
+            kernel.state.statusFilter = card.dataset.kpi;
+            kernel.state.page = 1;
+            renderKpis();
+            kernel.emit('filter:changed');
+          });
+
+          kernel.on('comparison:done', () => {
+            renderKpis();
+            renderProgress();
+          });
+          kernel.on('checks:changed', renderProgress);
+          kernel.on('checks:reloaded', renderProgress);
+        }
+      };
+
+      /* ======================================================================
+         PLUGIN 5: TableViewPlugin
+         Search, check filter, sortable columns, 200 items/page pagination, XSS-safe.
+         ====================================================================== */
+      const TableViewPlugin = {
+        id: 'TableViewPlugin',
+        name: '検索・ソート・結果テーブル',
+        description: '検索、作業状況フィルタ、価格・差額・変動率ソート、200件ページング、一括確認',
+        init(kernel) {
+          const searchInput = document.getElementById('search-input');
+          const searchIconSlot = document.getElementById('search-icon-slot');
+          const workFilter = document.getElementById('work-filter');
+          const btnCheckVisible = document.getElementById('btn-check-visible');
+          const btnUncheckVisible = document.getElementById('btn-uncheck-visible');
+          const tbody = document.getElementById('table-body');
+          const summaryEl = document.getElementById('pagination-summary');
+          const btnPrev = document.getElementById('btn-prev-page');
+          const btnNext = document.getElementById('btn-next-page');
+          const pageInput = document.getElementById('page-input');
+          const pageTotalLabel = document.getElementById('page-total-label');
+
+          searchIconSlot.innerHTML = kernel.icons.search('icon icon-sm');
+          btnCheckVisible.innerHTML = `${kernel.icons.check('icon icon-sm')} 表示中をすべて完了にする`;
+          btnUncheckVisible.innerHTML = `${kernel.icons.reset('icon icon-sm')} 表示中の完了を解除`;
+          btnPrev.innerHTML = `${kernel.icons.chevronLeft('icon icon-sm')} 前へ`;
+          btnNext.innerHTML = `次へ ${kernel.icons.chevronRight('icon icon-sm')}`;
+
+          const STATUS_META = {
+            SAME: { label: '据え置き', cls: 'badge-same', icon: 'equalPause' },
+            UP:   { label: '値上がり', cls: 'badge-up',   icon: 'trendUp' },
+            DOWN: { label: '値下がり', cls: 'badge-down', icon: 'trendDown' },
+            NEW:  { label: '新規追加', cls: 'badge-new',  icon: 'plusCircle' },
+            DEL:  { label: '削除',     cls: 'badge-del',  icon: 'minusCircle' }
+          };
+
+          const updateSortIcons = () => {
+            ['oldPrice', 'newPrice', 'diff', 'diffRate'].forEach((col) => {
+              const el = document.getElementById(`sort-${col}`);
+              if (!el) return;
+              if (kernel.state.sortCol === col) {
+                el.innerHTML = kernel.state.sortAsc
+                  ? kernel.icons.sortAsc('icon icon-sm')
+                  : kernel.icons.sortDesc('icon icon-sm');
+              } else {
+                el.innerHTML = kernel.icons.sort('icon icon-sm');
+              }
+            });
+          };
+
+          const applyFilterSortAndRender = () => {
+            const st = kernel.state;
+            const q = st.searchQuery.trim().toLowerCase();
+
+            const out = st.results.filter((r) => {
+              if (st.statusFilter !== 'ALL' && r.status !== st.statusFilter) return false;
+              const isChecked = !!st.checkedMap[r.key];
+              if (st.workFilter === 'UNCHECKED' && isChecked) return false;
+              if (st.workFilter === 'CHECKED' && !isChecked) return false;
+              if (q) {
+                return (
+                  r.primaryKey.toLowerCase().includes(q) ||
+                  r.itemNum.toLowerCase().includes(q) ||
+                  r.sku.toLowerCase().includes(q) ||
+                  r.name.toLowerCase().includes(q)
+                );
+              }
+              return true;
+            });
+
+            if (st.sortCol) {
+              const col = st.sortCol;
+              const asc = st.sortAsc;
+              out.sort((a, b) => {
+                const va = a[col] !== null && !isNaN(a[col]) ? a[col] : (asc ? Infinity : -Infinity);
+                const vb = b[col] !== null && !isNaN(b[col]) ? b[col] : (asc ? Infinity : -Infinity);
+                return asc ? va - vb : vb - va;
+              });
+            }
+
+            st.filtered = out;
+            const totalPages = Math.max(1, Math.ceil(out.length / st.pageSize));
+            if (st.page > totalPages) st.page = totalPages;
+            if (st.page < 1) st.page = 1;
+
+            renderTable();
+          };
+
+          const renderTable = () => {
+            updateSortIcons();
+            const st = kernel.state;
+            const total = st.filtered.length;
+            const totalPages = Math.max(1, Math.ceil(total / st.pageSize));
+            const start = (st.page - 1) * st.pageSize;
+            const end = Math.min(total, start + st.pageSize);
+            const slice = st.filtered.slice(start, end);
+
+            summaryEl.textContent =
+              total > 0
+                ? `${(start + 1).toLocaleString()}–${end.toLocaleString()} / ${total.toLocaleString()} 件`
+                : '0 件';
+            pageInput.value = st.page;
+            pageInput.max = totalPages;
+            pageTotalLabel.textContent = `/ ${totalPages.toLocaleString()}`;
+            btnPrev.disabled = st.page <= 1;
+            btnNext.disabled = st.page >= totalPages;
+
+            if (slice.length === 0) {
+              tbody.innerHTML = `
+                <tr>
+                  <td colspan="10" style="text-align:center; padding:28px; color:var(--text-muted);">
+                    現在の条件に一致する商品がありません。
+                  </td>
+                </tr>
+              `;
+              return;
+            }
+
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < slice.length; i++) {
+              const r = slice[i];
+              const isChecked = !!st.checkedMap[r.key];
+              const sm = STATUS_META[r.status] || { label: r.status, cls: '', icon: 'layers' };
+
+              const diffStr =
+                r.diff !== null && !isNaN(r.diff)
+                  ? `${r.diff > 0 ? '+' : ''}${r.diff.toLocaleString()}`
+                  : '-';
+              const diffCls = r.diff > 0 ? 'diff-pos' : r.diff < 0 ? 'diff-neg' : 'diff-zero';
+
+              const rateStr =
+                r.diffRate !== null && !isNaN(r.diffRate)
+                  ? `${r.diffRate > 0 ? '+' : ''}${r.diffRate.toFixed(1)}%`
+                  : '-';
+
+              const tr = document.createElement('tr');
+              if (isChecked) tr.className = 'done-row';
+
+              tr.innerHTML = `
+                <td style="text-align:center;">
+                  <input type="checkbox" class="row-check" data-check-key="${escapeHtml(r.key)}" ${isChecked ? 'checked' : ''} aria-label="完了チェック">
+                </td>
+                <td>
+                  <span class="badge ${sm.cls}">${kernel.icons[sm.icon]('icon icon-sm')} ${sm.label}</span>
+                </td>
+                <td class="cell-key strikeable">${escapeHtml(r.primaryKey || '-')}</td>
+                <td class="cell-num-code strikeable">${escapeHtml(r.itemNum || '-')}</td>
+                <td class="mono strikeable">${escapeHtml(r.sku || '-')}</td>
+                <td class="cell-name strikeable" title="${escapeHtml(r.name)}">${escapeHtml(r.name || '-')}</td>
+                <td class="num-col num strikeable">${formatYen(r.oldPrice)}</td>
+                <td class="num-col num strikeable">${formatYen(r.newPrice)}</td>
+                <td class="num-col num ${diffCls}">${diffStr}</td>
+                <td class="num-col num ${diffCls}">${rateStr}</td>
+              `;
+              frag.appendChild(tr);
+            }
+
+            tbody.innerHTML = '';
+            tbody.appendChild(frag);
+          };
+
+          searchInput.addEventListener(
+            'input',
+            debounce((e) => {
+              kernel.state.searchQuery = e.target.value;
+              kernel.state.page = 1;
+              applyFilterSortAndRender();
+            }, 180)
+          );
+
+          workFilter.addEventListener('change', (e) => {
+            kernel.state.workFilter = e.target.value;
+            kernel.state.page = 1;
+            applyFilterSortAndRender();
+          });
+
+          document.querySelectorAll('table.data-table th.sortable').forEach((th) => {
+            th.addEventListener('click', () => {
+              const col = th.dataset.sort;
+              if (kernel.state.sortCol === col) {
+                kernel.state.sortAsc = !kernel.state.sortAsc;
+              } else {
+                kernel.state.sortCol = col;
+                kernel.state.sortAsc = false;
+              }
+              applyFilterSortAndRender();
+            });
+          });
+
+          tbody.addEventListener('change', (e) => {
+            const cb = e.target.closest('.row-check');
+            if (!cb) return;
+            const key = cb.dataset.checkKey;
+            if (cb.checked) kernel.state.checkedMap[key] = true;
+            else delete kernel.state.checkedMap[key];
+
+            kernel.saveCheckedMap();
+            const tr = cb.closest('tr');
+            if (tr) tr.classList.toggle('done-row', cb.checked);
+            kernel.emit('checks:changed');
+            if (kernel.state.workFilter !== 'ALL') {
+              applyFilterSortAndRender();
+            }
+          });
+
+          btnCheckVisible.addEventListener('click', () => {
+            const st = kernel.state;
+            const start = (st.page - 1) * st.pageSize;
+            const slice = st.filtered.slice(start, start + st.pageSize);
+            if (slice.length === 0) return;
+            slice.forEach((r) => { st.checkedMap[r.key] = true; });
+            kernel.saveCheckedMap();
+            kernel.emit('checks:reloaded');
+            kernel.toast(`表示中の ${slice.length.toLocaleString()} 件を完了にしました。`);
+          });
+
+          btnUncheckVisible.addEventListener('click', () => {
+            const st = kernel.state;
+            const start = (st.page - 1) * st.pageSize;
+            const slice = st.filtered.slice(start, start + st.pageSize);
+            if (slice.length === 0) return;
+            slice.forEach((r) => { delete st.checkedMap[r.key]; });
+            kernel.saveCheckedMap();
+            kernel.emit('checks:reloaded');
+            kernel.toast(`表示中の ${slice.length.toLocaleString()} 件の完了を解除しました。`);
+          });
+
+          btnPrev.addEventListener('click', () => {
+            if (kernel.state.page > 1) {
+              kernel.state.page--;
+              renderTable();
+            }
+          });
+
+          btnNext.addEventListener('click', () => {
+            const totalPages = Math.max(1, Math.ceil(kernel.state.filtered.length / kernel.state.pageSize));
+            if (kernel.state.page < totalPages) {
+              kernel.state.page++;
+              renderTable();
+            }
+          });
+
+          pageInput.addEventListener('change', (e) => {
+            const totalPages = Math.max(1, Math.ceil(kernel.state.filtered.length / kernel.state.pageSize));
+            let p = parseInt(e.target.value, 10);
+            if (isNaN(p) || p < 1) p = 1;
+            if (p > totalPages) p = totalPages;
+            kernel.state.page = p;
+            renderTable();
+          });
+
+          kernel.on('comparison:done', applyFilterSortAndRender);
+          kernel.on('filter:changed', applyFilterSortAndRender);
+          kernel.on('checks:reloaded', applyFilterSortAndRender);
+        }
+      };
+
+      /* ======================================================================
+         PLUGIN 6: PrintReportPlugin
+         A4 Landscape print modal & full filtered list output into #print-area.
+         ====================================================================== */
+      const PrintReportPlugin = {
+        id: 'PrintReportPlugin',
+        name: 'A4横 印刷レポート',
+        description: 'ページングを解除して絞り込み全件をA4横向き印刷（未チェックのみ・URL列切替・手書きメモ欄）',
+        init(kernel) {
+          const btnPrintHdr = document.getElementById('btn-print-hdr');
+          const btnPrintBar = document.getElementById('btn-print-bar');
+          const modalPrint = document.getElementById('modal-print');
+          const modalPrintTitle = document.getElementById('modal-print-title');
+          const inputTitle = document.getElementById('input-print-title');
+          const optUnchecked = document.getElementById('opt-print-unchecked');
+          const optUrl = document.getElementById('opt-print-url');
+          const optMemo = document.getElementById('opt-print-memo');
+          const previewSummary = document.getElementById('print-preview-summary');
+          const btnExecPrint = document.getElementById('btn-execute-print');
+          const printArea = document.getElementById('print-area');
+
+          btnPrintHdr.innerHTML = `${kernel.icons.print('icon icon-sm')} A4横 印刷`;
+          btnPrintBar.innerHTML = `${kernel.icons.print('icon icon-sm')} A4横 印刷`;
+          modalPrintTitle.innerHTML = `${kernel.icons.print('icon')} A4横 印刷設定`;
+          btnExecPrint.innerHTML = `${kernel.icons.print('icon icon-sm')} この設定で印刷`;
+
+          const STATUS_LABELS = {
+            ALL: '全件',
+            SAME: '据え置き',
+            UP: '値上がり',
+            DOWN: '値下がり',
+            NEW: '新規追加',
+            DEL: '削除・旧のみ'
+          };
+
+          const getPrintRows = () => {
+            const st = kernel.state;
+            let rows = st.filtered;
+            if (optUnchecked.checked) {
+              rows = rows.filter((r) => !st.checkedMap[r.key]);
+            }
+            return rows;
+          };
+
+          const updateSummary = () => {
+            const rows = getPrintRows();
+            const estPages = Math.max(1, Math.ceil(rows.length / 26));
+            previewSummary.innerHTML = `
+              <div>印刷対象件数: <span class="mono">${rows.length.toLocaleString()}</span> 件（絞り込み全件・ページング解除）</div>
+              <div style="margin-top:4px;">目安ページ数: 約 <span class="mono">${estPages.toLocaleString()}</span> ページ（A4横向き）</div>
+            `;
+            btnExecPrint.disabled = rows.length === 0;
+          };
+
+          const openPrintModal = () => {
+            updateSummary();
+            modalPrint.classList.add('open');
+          };
+
+          const executePrint = () => {
+            const rows = getPrintRows();
+            if (rows.length === 0) return;
+
+            const st = kernel.state;
+            const customTitle = inputTitle.value.trim() || 'Nefuda — 価格差分・値上げチェック一覧';
+            const showUrl = optUrl.checked;
+            const showMemo = optMemo.checked;
+            const hasSku = rows.some((r) => r.sku !== '');
+
+            const filterDesc = [
+              `区分: ${STATUS_LABELS[st.statusFilter] || st.statusFilter}`,
+              st.searchQuery ? `検索: "${st.searchQuery}"` : null,
+              optUnchecked.checked ? '未チェックのみ' : null
+            ]
+              .filter(Boolean)
+              .join(' ／ ');
+
+            const priceColDesc =
+              st.mapping.old.price === st.mapping.new.price
+                ? st.mapping.old.price
+                : `旧:${st.mapping.old.price} → 新:${st.mapping.new.price}`;
+
+            const rowsHtml = rows
+              .map((r) => {
+                const done = !!st.checkedMap[r.key];
+                const diffStr =
+                  r.diff !== null && !isNaN(r.diff)
+                    ? `${r.diff > 0 ? '+' : ''}${r.diff.toLocaleString()}`
+                    : '-';
+                const rateStr =
+                  r.diffRate !== null && !isNaN(r.diffRate)
+                    ? `${r.diffRate > 0 ? '+' : ''}${r.diffRate.toFixed(1)}%`
+                    : '-';
+                return `
+                  <tr>
+                    <td class="p-check">${done ? '☑' : '□'}</td>
+                    <td style="white-space:nowrap;">${STATUS_LABELS[r.status] || r.status}</td>
+                    ${showUrl ? `<td class="mono">${escapeHtml(r.primaryKey || '-')}</td>` : ''}
+                    <td class="mono">${escapeHtml(r.itemNum || '-')}</td>
+                    ${hasSku ? `<td class="mono">${escapeHtml(r.sku || '-')}</td>` : ''}
+                    <td>${escapeHtml(r.name || '-')}</td>
+                    <td class="p-num">${formatYen(r.oldPrice)}</td>
+                    <td class="p-num">${formatYen(r.newPrice)}</td>
+                    <td class="p-num">${diffStr}</td>
+                    <td class="p-num">${rateStr}</td>
+                    ${showMemo ? '<td class="p-memo"></td>' : ''}
+                  </tr>
+                `;
+              })
+              .join('');
+
+            printArea.innerHTML = `
+              <div class="print-header">
+                <div>
+                  <h1 class="print-title">${escapeHtml(customTitle)}</h1>
+                  <p class="print-sub">価格列: ${escapeHtml(priceColDesc)}</p>
+                </div>
+                <div class="print-meta">
+                  <div>印刷日時: ${escapeHtml(formatTimestamp())}</div>
+                  <div>旧CSV: ${escapeHtml(st.oldFile ? st.oldFile.name : '-')}</div>
+                  <div>新CSV: ${escapeHtml(st.newFile ? st.newFile.name : '-')}</div>
+                </div>
+              </div>
+              <div class="print-conditions">
+                出力条件: ${escapeHtml(filterDesc)} ／ 印刷件数: ${rows.length.toLocaleString()} 件
+              </div>
+              <table class="print-table">
+                <thead>
+                  <tr>
+                    <th style="text-align:center;">済</th>
+                    <th>状態</th>
+                    ${showUrl ? '<th>商品管理番号（URL）</th>' : ''}
+                    <th>商品番号</th>
+                    ${hasSku ? '<th>SKU管理番号</th>' : ''}
+                    <th>商品名</th>
+                    <th class="p-num">旧価格</th>
+                    <th class="p-num">新価格</th>
+                    <th class="p-num">差額</th>
+                    <th class="p-num">変動率</th>
+                    ${showMemo ? '<th>メモ・改定価格</th>' : ''}
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            `;
+
+            modalPrint.classList.remove('open');
+            setTimeout(() => window.print(), 60);
+          };
+
+          btnPrintHdr.addEventListener('click', openPrintModal);
+          btnPrintBar.addEventListener('click', openPrintModal);
+          modalPrint.addEventListener('change', updateSummary);
+          btnExecPrint.addEventListener('click', executePrint);
+        }
+      };
+
+      /* ======================================================================
+         PLUGIN 7: PersistenceExportPlugin
+         localStorage auto-save, JSON save/restore, Clear modal, UTF-8 BOM CSV.
+         ====================================================================== */
+      const PersistenceExportPlugin = {
+        id: 'PersistenceExportPlugin',
+        name: '作業保存 (JSON)・CSV出力',
+        description: 'localStorage自動保存、JSON保存/復元、チェック全クリア、UTF-8 BOM付きCSV出力',
+        init(kernel) {
+          const btnSaveJson = document.getElementById('btn-save-json');
+          const btnRestoreJson = document.getElementById('btn-restore-json');
+          const fileJsonInput = document.getElementById('file-json-restore');
+          const btnClear = document.getElementById('btn-clear-checks');
+          const btnExportCsv = document.getElementById('btn-export-csv');
+
+          btnSaveJson.innerHTML = `${kernel.icons.saveJson('icon icon-sm')} 保存 (JSON)`;
+          btnRestoreJson.innerHTML = `${kernel.icons.loadJson('icon icon-sm')} 復元 (JSON)`;
+          btnClear.innerHTML = `${kernel.icons.trash('icon icon-sm')} クリア`;
+          btnExportCsv.innerHTML = `${kernel.icons.download('icon icon-sm')} CSV出力`;
+
+          btnSaveJson.addEventListener('click', () => {
+            const keys = Object.keys(kernel.state.checkedMap);
+            if (keys.length === 0) {
+              kernel.toast('現在チェックされている項目がありません。', 'error');
+              return;
+            }
+            const payload = JSON.stringify(
+              {
+                exportedAt: new Date().toISOString(),
+                checkedCount: keys.length,
+                checkedItems: kernel.state.checkedMap
+              },
+              null,
+              2
+            );
+            const blob = new Blob([payload], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `nefuda_status_${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            kernel.toast(`${keys.length.toLocaleString()}件の確認状態をJSON保存しました。`);
+          });
+
+          btnRestoreJson.addEventListener('click', () => fileJsonInput.click());
+
+          fileJsonInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              try {
+                const json = JSON.parse(ev.target.result);
+                if (json && json.checkedItems && typeof json.checkedItems === 'object') {
+                  kernel.state.checkedMap = { ...kernel.state.checkedMap, ...json.checkedItems };
+                  kernel.saveCheckedMap();
+                  kernel.emit('checks:reloaded');
+                  kernel.toast(`${Object.keys(json.checkedItems).length.toLocaleString()}件の確認状態を復元しました。`);
+                } else {
+                  kernel.toast('有効な作業保存JSONファイルではありません。', 'error');
+                }
+              } catch (_) {
+                kernel.toast('JSONファイルの読み込みに失敗しました。', 'error');
+              }
+              fileJsonInput.value = '';
+            };
+            reader.readAsText(file);
+          });
+
+          btnClear.addEventListener('click', () => {
+            const count = Object.keys(kernel.state.checkedMap).length;
+            if (count === 0) {
+              kernel.toast('クリアするチェック状態がありません。');
+              return;
+            }
+            kernel.confirmDialog(
+              '確認チェックをすべてクリアしますか？',
+              `現在保存されている ${count.toLocaleString()} 件の完了チェックをすべて解除します。`,
+              () => {
+                kernel.state.checkedMap = {};
+                kernel.saveCheckedMap();
+                kernel.emit('checks:reloaded');
+                kernel.toast('すべての完了チェックをクリアしました。');
+              }
+            );
+          });
+
+          btnExportCsv.addEventListener('click', () => {
+            const rows = kernel.state.filtered;
+            if (rows.length === 0) {
+              kernel.toast('出力できるデータがありません。', 'error');
+              return;
+            }
+            const headers = [
+              '完了フラグ',
+              'ステータス',
+              '商品管理番号',
+              '商品番号',
+              'SKU管理番号',
+              '商品名',
+              '旧価格',
+              '新価格',
+              '差額',
+              '変動率(%)'
+            ];
+            const outRows = rows.map((r) => ({
+              '完了フラグ': kernel.state.checkedMap[r.key] ? '完了' : '未',
+              'ステータス': r.status,
+              '商品管理番号': r.primaryKey,
+              '商品番号': r.itemNum,
+              'SKU管理番号': r.sku,
+              '商品名': r.name,
+              '旧価格': r.oldPrice !== null ? r.oldPrice : '',
+              '新価格': r.newPrice !== null ? r.newPrice : '',
+              '差額': r.diff !== null ? r.diff : '',
+              '変動率(%)': r.diffRate !== null ? r.diffRate.toFixed(1) : ''
+            }));
+            const csvText = kernel.csv.serialize(headers, outRows);
+            const blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), csvText], {
+              type: 'text/csv;charset=utf-8;'
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `nefuda_diff_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            kernel.toast(`${rows.length.toLocaleString()}件をCSV出力しました。`);
+          });
+        }
+      };
+
+      /* ======================================================================
+         PLUGIN 8: HelpInspectorPlugin
+         Help modal + Footer Plugin Inspector modal.
+         ====================================================================== */
+      const HelpInspectorPlugin = {
+        id: 'HelpInspectorPlugin',
+        name: '使い方ガイド＆Plugin Inspector',
+        description: '各ステータス・検索の解説モーダルと、NefudaKernel登録プラグイン一覧を表示',
+        init(kernel) {
+          const btnHelp = document.getElementById('btn-help-hdr');
+          const modalHelp = document.getElementById('modal-help');
+          const helpTitle = document.getElementById('modal-help-title');
+          const helpBody = document.getElementById('help-modal-body');
+
+          const btnInspector = document.getElementById('btn-open-inspector');
+          const modalInspector = document.getElementById('modal-inspector');
+          const inspectorTitle = document.getElementById('modal-inspector-title');
+          const inspectorBody = document.getElementById('inspector-modal-body');
+
+          btnHelp.innerHTML = `${kernel.icons.help('icon icon-sm')} 使い方`;
+          helpTitle.innerHTML = `${kernel.icons.help('icon')} 使い方・項目ガイド`;
+          btnInspector.innerHTML = `${kernel.icons.plugins('icon icon-sm')} Plugin Inspector`;
+          inspectorTitle.innerHTML = `${kernel.icons.plugins('icon')} NefudaKernel Plugin Inspector`;
+
+          const HELP_ITEMS = [
+            {
+              icon: 'equalPause',
+              badge: 'badge-same',
+              title: '据え置き（値上げ漏れ疑い）',
+              desc: '旧価格 ＝ 新価格 の商品です。メーカー仕入れ値改定などの一括値上げ後に「上げ忘れてそのまま残っている商品」を洗い出せます。'
+            },
+            {
+              icon: 'trendUp',
+              badge: 'badge-up',
+              title: '値上がり / 値下がり',
+              desc: '価格が変更された商品です。旧価格・新価格・差額・変動率(%)のソートで、意図通りの改定幅か確認できます。'
+            },
+            {
+              icon: 'settings',
+              badge: '',
+              title: '列マッピング設定（別形式CSV対応）',
+              desc: '楽天RMS・Yahoo!ショッピング・メーカー価格表など列名が変化するCSVでも自動で主要列を推定します。旧・新で別々の列名を指定することも可能です。'
+            },
+            {
+              icon: 'print',
+              badge: '',
+              title: 'A4横 印刷レポート',
+              desc: '「A4横 印刷」から200件ページングを解除し、絞り込み全件をA4横向きで印刷できます。未チェックのみ印刷や、手書きメモ・改定価格欄の追加も可能です。'
+            }
+          ];
+
+          helpBody.innerHTML = HELP_ITEMS.map((item) => `
+            <div class="help-card">
+              <span class="badge ${item.badge}" style="padding:5px;">${kernel.icons[item.icon]('icon')}</span>
+              <div>
+                <h4>${escapeHtml(item.title)}</h4>
+                <p>${escapeHtml(item.desc)}</p>
+              </div>
+            </div>
+          `).join('');
+
+          btnHelp.addEventListener('click', () => modalHelp.classList.add('open'));
+
+          btnInspector.addEventListener('click', () => {
+            const plugins = kernel.getPlugins();
+            const rowsHtml = plugins
+              .map(
+                (p, i) => `
+                <tr>
+                  <td class="mono">${i + 1}</td>
+                  <td class="mono">${escapeHtml(p.id)}</td>
+                  <td>${escapeHtml(p.name)}<br><span style="color:var(--text-muted); font-size:11px;">${escapeHtml(p.description || '')}</span></td>
+                  <td><span class="badge badge-up">Active</span></td>
+                </tr>
+              `
+              )
+              .join('');
+
+            const sampleSnippet = `// カスタムプラグイン追加例
+window.NefudaKernel.registerPlugin({
+  id: 'HighIncreaseAlertPlugin',
+  name: '大幅値上げ通知',
+  description: '変動率+20%以上の商品件数を通知',
+  init(kernel) {
+    kernel.on('comparison:done', () => {
+      const n = kernel.state.results.filter(r => r.diffRate >= 20).length;
+      if (n > 0) kernel.toast(\`変動率+20%以上が \${n} 件あります\`);
+    });
+  }
+});`;
+
+            inspectorBody.innerHTML = `
+              <p style="margin:0 0 10px; font-size:12px; color:var(--text-muted);">
+                EventBus イベント種別: ${kernel.listeners.size} ／ 登録プラグイン: ${plugins.length} ／ グローバルAPI: <code class="mono">window.NefudaKernel</code>
+              </p>
+              <table class="plugin-table">
+                <thead>
+                  <tr><th>#</th><th>Plugin ID</th><th>機能概要</th><th>状態</th></tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+              <div class="form-section-title">カスタムプラグインの追加方法</div>
+              <pre class="code-snippet">${escapeHtml(sampleSnippet)}</pre>
+            `;
+            modalInspector.classList.add('open');
+          });
+        }
+      };
+
+      /* ======================================================================
+         BOOTSTRAP MICROKERNEL & REGISTER ALL 8 PLUGINS
+         ====================================================================== */
+      const kernel = new Kernel();
+      kernel.registerPlugin(CsvLoaderPlugin);
+      kernel.registerPlugin(ColumnMapperPlugin);
+      kernel.registerPlugin(CompareEnginePlugin);
+      kernel.registerPlugin(DashboardPlugin);
+      kernel.registerPlugin(TableViewPlugin);
+      kernel.registerPlugin(PrintReportPlugin);
+      kernel.registerPlugin(PersistenceExportPlugin);
+      kernel.registerPlugin(HelpInspectorPlugin);
+      kernel.boot();
+
+      window.NefudaKernel = kernel;
+    })();
+  </script>
+</body>
+</html>
+```
